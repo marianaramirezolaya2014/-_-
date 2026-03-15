@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dog Rain</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#87CEEB;
+}
+
+button{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="dogRain()">🐶 Dog Rain</button>
+
+<script>
+
+function createDog(x,y){
+let dog = document.createElement("img");
+
+dog.src="https://placedog.net/200";
+dog.style.position="absolute";
+dog.style.width="80px";
+dog.style.left=x+"px";
+dog.style.top=y+"px";
+
+document.body.appendChild(dog);
+
+// animación de caída
+let fall=setInterval(()=>{
+y+=5;
+dog.style.top=y+"px";
+
+if(y>window.innerHeight-80){
+clearInterval(fall);
+}
+
+},20);
+
+}
+
+// tocar pantalla
+document.addEventListener("click",(e)=>{
+createDog(e.clientX,e.clientY);
+});
+
+// lluvia
+function dogRain(){
+for(let i=0;i<300;i++){
+setTimeout(()=>{
+createDog(Math.random()*window.innerWidth,-50);
+},i*100);
+}
+}
+
+</script>
+
+</body>
+</html>
+
